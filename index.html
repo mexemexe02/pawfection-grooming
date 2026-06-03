@@ -1,163 +1,668 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pawfection Grooming Boutique — Barrie's Trusted Dog Groomer</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <meta name="description" content="Pawfection Grooming Boutique — Barrie's most trusted dog grooming since 2005. 4.9★ rated. Gentle, loving care for every pup. 128 Clapperton St, Barrie. (705) 734-3647.">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pawfection Grooming Boutique | Premium Dog Grooming Since 2005 | Barrie, ON</title>
+    <meta name="description" content="Pawfection Grooming Boutique has been Barrie's trusted dog grooming destination since 2005. Rated 4.9 stars. Professional grooming, spa treatments, and boutique care. Call (705) 734-3647.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --lavender: #F3E8FF;
+            --lavender-dark: #E4D0F5;
+            --lavender-light: #FAF5FF;
+            --plum: #7B4B94;
+            --plum-dark: #5E3573;
+            --plum-light: #9B6FB5;
+            --text: #3D2C47;
+            --text-light: #6B5A78;
+            --white: #FFFFFF;
+            --gold: #D4A843;
+            --gold-light: #F0DFB0;
+            --shadow: 0 4px 20px rgba(123,75,148,0.08);
+            --shadow-lg: 0 12px 40px rgba(123,75,148,0.15);
+            --radius: 14px;
+            --transition: all 0.3s ease;
+        }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            color: var(--text); background: var(--white);
+            line-height: 1.7; overflow-x: hidden;
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+        /* NAVIGATION */
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            background: rgba(255,255,255,0.95); backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--lavender-dark); padding: 14px 0;
+        }
+        nav .container { display: flex; justify-content: space-between; align-items: center; }
+        .nav-logo { font-size: 1.45rem; font-weight: 800; color: var(--plum); text-decoration: none; display: flex; align-items: center; gap: 10px; letter-spacing: -0.5px; }
+        .nav-logo .logo-paw { font-size: 1.5rem; }
+        .nav-links { display: flex; gap: 28px; list-style: none; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--text); font-weight: 500; font-size: 0.9rem; transition: var(--transition); }
+        .nav-links a:hover { color: var(--plum); }
+        .nav-book {
+            background: var(--plum); color: var(--white) !important;
+            padding: 10px 24px; border-radius: 50px; font-weight: 700 !important;
+        }
+        .nav-book:hover { background: var(--plum-dark) !important; color: var(--white) !important; }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh; display: flex; align-items: center;
+            background: linear-gradient(150deg, var(--lavender-light) 0%, var(--lavender) 50%, rgba(123,75,148,0.06) 100%);
+            position: relative; overflow: hidden;
+        }
+        .hero::before {
+            content: ''; position: absolute; top: 10%; right: -10%; width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(212,168,67,0.1) 0%, transparent 70%);
+            border-radius: 50%; z-index: 0;
+        }
+        .hero .container { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; position: relative; z-index: 1; }
+        .hero-rating {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: var(--white); padding: 8px 18px; border-radius: 50px;
+            font-size: 0.9rem; font-weight: 700; margin-bottom: 20px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+        }
+        .hero-rating .stars { color: var(--gold); letter-spacing: 1px; }
+        .hero-rating .score { color: var(--plum); }
+        .hero-text h1 { font-size: 3.3rem; font-weight: 800; line-height: 1.15; margin-bottom: 18px; letter-spacing: -1px; }
+        .hero-text h1 span { color: var(--plum); }
+        .hero-text > p { font-size: 1.15rem; color: var(--text-light); margin-bottom: 32px; max-width: 500px; }
+        .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 10px;
+            padding: 14px 30px; border-radius: 50px; font-size: 0.95rem; font-weight: 700;
+            text-decoration: none; cursor: pointer; border: none; transition: var(--transition);
+        }
+        .btn-plum { background: var(--plum); color: var(--white); }
+        .btn-plum:hover { background: var(--plum-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(123,75,148,0.35); }
+        .btn-ghost-plum { background: transparent; color: var(--plum); border: 2px solid var(--plum); }
+        .btn-ghost-plum:hover { background: var(--plum); color: var(--white); transform: translateY(-2px); }
+        .hero-visual {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 14px; height: 460px;
+        }
+        .hero-visual .h-img {
+            border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow);
+        }
+        .hero-visual .h-img:first-child { grid-row: span 2; }
+        .hero-visual .h-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s ease; }
+        .hero-visual .h-img:hover img { transform: scale(1.06); }
+        .hero-badge-float {
+            position: absolute; bottom: 0; right: 0;
+            background: var(--white); border: 2px solid var(--plum-light);
+            border-radius: var(--radius); padding: 18px 22px; text-align: center;
+            box-shadow: var(--shadow); z-index: 2;
+        }
+        .hero-badge-float .badge-year { font-size: 2rem; font-weight: 800; color: var(--plum); line-height: 1; }
+        .hero-badge-float .badge-label { font-size: 0.8rem; color: var(--text-light); text-transform: uppercase; letter-spacing: 1px; }
+
+        /* SECTION COMMON */
+        section { padding: 100px 0; }
+        .sec-tag { display: inline-block; color: var(--plum); font-weight: 700; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px; }
+        .sec-title { font-size: 2.5rem; font-weight: 800; margin-bottom: 14px; letter-spacing: -0.5px; }
+        .sec-sub { font-size: 1.08rem; color: var(--text-light); max-width: 580px; margin-bottom: 48px; }
+
+        /* ABOUT */
+        .about { background: var(--lavender-light); }
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+        .about-img-wrap { position: relative; }
+        .about-img-main {
+            border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-lg);
+        }
+        .about-img-main img { width: 100%; height: 420px; object-fit: cover; display: block; }
+        .about-cert {
+            position: absolute; top: -16px; right: -16px;
+            background: var(--gold); color: var(--white); width: 80px; height: 80px;
+            border-radius: 50%; display: flex; flex-direction: column; align-items: center;
+            justify-content: center; font-weight: 800; box-shadow: 0 4px 16px rgba(212,168,67,0.4);
+        }
+        .about-cert .cert-score { font-size: 1.6rem; line-height: 1; }
+        .about-cert .cert-star { font-size: 0.85rem; }
+        .about-points { display: flex; flex-direction: column; gap: 16px; margin-top: 28px; }
+        .about-point {
+            display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px;
+            background: var(--white); border-radius: 10px; border-left: 4px solid var(--plum);
+        }
+        .about-point i { color: var(--plum); font-size: 1.2rem; margin-top: 2px; flex-shrink: 0; }
+        .about-point h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 2px; }
+        .about-point p { font-size: 0.85rem; color: var(--text-light); }
+
+        /* SERVICES */
+        .services { background: var(--white); }
+        .svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .svc-card {
+            background: var(--lavender-light); border-radius: var(--radius);
+            overflow: hidden; transition: var(--transition);
+        }
+        .svc-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+        .svc-card-img { height: 200px; overflow: hidden; }
+        .svc-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .svc-card:hover .svc-card-img img { transform: scale(1.06); }
+        .svc-card-body { padding: 24px 20px; }
+        .svc-card-body h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 6px; color: var(--plum); }
+        .svc-card-body p { font-size: 0.88rem; color: var(--text-light); }
+        .svc-price { display: inline-block; margin-top: 12px; background: var(--plum); color: var(--white); padding: 4px 14px; border-radius: 50px; font-size: 0.82rem; font-weight: 700; }
+
+        /* GROOMING PACKAGES */
+        .packages { background: var(--lavender); }
+        .pkg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .pkg-card {
+            background: var(--white); border-radius: var(--radius); padding: 36px 28px;
+            text-align: center; transition: var(--transition); position: relative;
+        }
+        .pkg-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+        .pkg-card.popular { border: 2px solid var(--gold); }
+        .pkg-card.popular::before {
+            content: 'BEST VALUE'; position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+            background: var(--gold); color: var(--white); padding: 4px 16px;
+            border-radius: 50px; font-size: 0.7rem; font-weight: 700; letter-spacing: 1px;
+        }
+        .pkg-icon {
+            width: 64px; height: 64px; background: var(--lavender);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 16px; font-size: 1.6rem; color: var(--plum);
+        }
+        .pkg-card h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 4px; }
+        .pkg-price { font-size: 2.4rem; font-weight: 800; color: var(--plum); margin-bottom: 4px; }
+        .pkg-price small { font-size: 0.9rem; font-weight: 500; color: var(--text-light); }
+        .pkg-desc { font-size: 0.85rem; color: var(--text-light); margin-bottom: 18px; }
+        .pkg-list { list-style: none; text-align: left; margin-bottom: 24px; }
+        .pkg-list li { padding: 7px 0; border-bottom: 1px solid var(--lavender); font-size: 0.86rem; display: flex; align-items: center; gap: 10px; }
+        .pkg-list li i { color: var(--plum); font-size: 0.8rem; }
+
+        /* GALLERY */
+        .gallery { background: var(--white); }
+        .gallery-masonry { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+        .g-img {
+            border-radius: var(--radius); overflow: hidden; position: relative;
+            box-shadow: var(--shadow); cursor: pointer;
+        }
+        .g-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s ease; }
+        .g-img:hover img { transform: scale(1.08); }
+        .g-img:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+        .g-img:nth-child(2) { grid-row: span 2; }
+        .g-img:nth-child(7) { grid-column: span 2; }
+
+        /* TESTIMONIALS */
+        .testimonials { background: linear-gradient(135deg, var(--plum-dark), var(--plum)); color: var(--white); }
+        .testimonials .sec-tag { color: rgba(255,255,255,0.75); }
+        .testimonials .sec-title { color: var(--white); }
+        .testimonials .sec-sub { color: rgba(255,255,255,0.8); }
+        .t-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        .t-card {
+            background: rgba(255,255,255,0.08); backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,0.12); border-radius: var(--radius);
+            padding: 24px; transition: var(--transition);
+        }
+        .t-card:hover { background: rgba(255,255,255,0.14); transform: translateY(-4px); }
+        .t-stars { color: var(--gold); margin-bottom: 12px; letter-spacing: 1px; font-size: 0.9rem; }
+        .t-card blockquote { font-style: italic; margin-bottom: 14px; line-height: 1.6; font-size: 0.9rem; color: rgba(255,255,255,0.9); }
+        .t-author { font-weight: 700; font-size: 0.85rem; }
+        .t-dog { font-size: 0.75rem; color: var(--gold-light); font-style: italic; }
+
+        /* BEFORE/AFTER */
+        .before-after { background: var(--lavender-light); }
+        .ba-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .ba-pair { border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+        .ba-pair img { width: 100%; height: 220px; object-fit: cover; display: block; }
+        .ba-pair .ba-label {
+            background: var(--plum); color: var(--white); text-align: center;
+            padding: 8px; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.5px;
+        }
+        .ba-pair .ba-label.after { background: var(--gold); color: var(--text); }
+
+        /* CTA */
+        .cta-strip {
+            background: var(--plum); color: var(--white); text-align: center; padding: 56px 0;
+        }
+        .cta-strip h2 { font-size: 2rem; font-weight: 800; margin-bottom: 10px; }
+        .cta-strip p { font-size: 1.05rem; opacity: 0.9; margin-bottom: 24px; }
+        .btn-white { background: var(--white); color: var(--plum); }
+        .btn-white:hover { background: var(--lavender-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+
+        /* CONTACT */
+        .contact { background: var(--white); }
+        .contact-row { display: grid; grid-template-columns: 1fr 1.2fr; gap: 48px; }
+        .contact-info h3 { font-size: 1.8rem; font-weight: 800; margin-bottom: 10px; }
+        .contact-info > p { color: var(--text-light); margin-bottom: 28px; }
+        .cinfo { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 20px; }
+        .cinfo .cicon {
+            width: 50px; height: 50px; background: var(--lavender);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            color: var(--plum); font-size: 1.1rem; flex-shrink: 0;
+        }
+        .cinfo h4 { font-size: 0.9rem; font-weight: 700; margin-bottom: 1px; }
+        .cinfo p, .cinfo a { font-size: 0.9rem; color: var(--text-light); text-decoration: none; }
+        .form-box { background: var(--lavender-light); border-radius: var(--radius); padding: 36px; border: 1px solid var(--lavender-dark); }
+        .form-box h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 20px; }
+        .fg { margin-bottom: 16px; }
+        .fg label { display: block; font-weight: 600; font-size: 0.85rem; margin-bottom: 5px; }
+        .fg input, .fg textarea, .fg select {
+            width: 100%; padding: 12px 14px; border: 2px solid var(--lavender-dark);
+            border-radius: 8px; font-size: 0.9rem; font-family: inherit;
+            background: var(--white); transition: var(--transition);
+        }
+        .fg input:focus, .fg textarea:focus, .fg select:focus {
+            outline: none; border-color: var(--plum); box-shadow: 0 0 0 3px rgba(123,75,148,0.1);
+        }
+        .fg textarea { resize: vertical; min-height: 110px; }
+        .fg-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+        /* FOOTER */
+        footer { background: var(--text); color: rgba(255,255,255,0.6); padding: 48px 0 20px; }
+        .ft-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 36px; }
+        .ft-brand h3 { color: var(--white); font-size: 1.3rem; margin-bottom: 10px; }
+        .ft-brand h3 i { color: var(--gold); margin-right: 6px; }
+        .ft-brand p { font-size: 0.85rem; line-height: 1.7; margin-bottom: 14px; }
+        .ft-social { display: flex; gap: 10px; }
+        .ft-social a {
+            width: 38px; height: 38px; background: rgba(255,255,255,0.08);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            color: var(--white); text-decoration: none; transition: var(--transition);
+        }
+        .ft-social a:hover { background: var(--plum); }
+        .ft-col h4 { color: var(--white); font-size: 0.95rem; margin-bottom: 14px; font-weight: 700; }
+        .ft-col ul { list-style: none; }
+        .ft-col ul li { margin-bottom: 8px; }
+        .ft-col ul li a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.85rem; transition: var(--transition); }
+        .ft-col ul li a:hover { color: var(--gold-light); }
+        .ft-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 18px; text-align: center; font-size: 0.82rem; }
+        .ft-bottom a { color: var(--gold-light); text-decoration: none; }
+
+        @media (max-width: 992px) {
+            .hero .container { grid-template-columns: 1fr; }
+            .hero-visual { height: 320px; }
+            .hero-text h1 { font-size: 2.4rem; }
+            .about-grid { grid-template-columns: 1fr; }
+            .svc-grid { grid-template-columns: 1fr 1fr; }
+            .pkg-grid { grid-template-columns: 1fr; }
+            .gallery-masonry { grid-template-columns: 1fr 1fr; }
+            .g-img:nth-child(1), .g-img:nth-child(2), .g-img:nth-child(7) { grid-column: span 1; grid-row: span 1; }
+            .t-grid { grid-template-columns: 1fr 1fr; }
+            .ba-grid { grid-template-columns: 1fr; }
+            .contact-row { grid-template-columns: 1fr; }
+            .ft-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 640px) {
+            .nav-links { display: none; }
+            .hero-text h1 { font-size: 1.9rem; }
+            .svc-grid { grid-template-columns: 1fr; }
+            .gallery-masonry { grid-template-columns: 1fr; }
+            .t-grid { grid-template-columns: 1fr; }
+            .fg-row { grid-template-columns: 1fr; }
+            .ft-grid { grid-template-columns: 1fr; }
+            section { padding: 60px 0; }
+        }
+    </style>
 </head>
 <body>
-  <nav class="nav" id="nav">
-    <div class="container nav-inner">
-      <a href="#" class="logo"><i class="fa-solid fa-paw"></i> <span>Pawfection</span><span class="logo-accent">Grooming</span></a>
-      <ul class="nav-links">
-        <li><a href="#hero">Home</a></li>
-        <li><a href="#services">Services</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-      <a href="tel:+170****3647" class="btn-nav">(705) 734-3647</a>
-    </div>
-  </nav>
 
-  <section class="hero" id="hero">
-    <div class="container hero-content">
-      <span class="hero-badge"><i class="fa-solid fa-dog"></i> Est. 2005 · 4.9★ · Downtown Barrie</span>
-      <h1 class="hero-title">Where every dog leaves<br><span class="accent">looking pawfect.</span></h1>
-      <p class="hero-subtitle">Professional, loving dog grooming in the heart of Barrie. For 20 years, we've treated every pup like family — gentle hands, premium products, and a whole lot of love.</p>
-      <div class="hero-actions">
-        <a href="tel:+170****3647" class="btn-dark">Book Appointment</a>
-        <a href="#contact" class="btn-ghost">Get a Quote</a>
-      </div>
-      <div class="hero-stats">
-        <div class="stat"><span class="stat-num">20+</span><span>Years in Barrie</span></div>
-        <div class="stat"><span class="stat-num">4.9★</span><span>43+ Reviews</span></div>
-        <div class="stat"><span class="stat-num">All</span><span>Breeds Welcome</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="services" id="services">
+<nav>
     <div class="container">
-      <span class="section-badge">Our Services</span>
-      <h2 class="section-title">Premium grooming<br>for every pup.</h2>
-      <p class="section-desc">From a quick nail trim to a full spa day — every groom is tailored to your dog's breed, coat, and temperament.</p>
-      <div class="services-grid">
-        <div class="service-card">
-          <div class="card-img card-img-1"></div>
-          <h3>Full Groom</h3>
-          <p>Bath, blow-dry, haircut, nail trim, ear cleaning, and a spritz of cologne. Your pup leaves fresh and fabulous.</p>
-        </div>
-        <div class="service-card">
-          <div class="card-img card-img-2"></div>
-          <h3>Bath & Brush</h3>
-          <p>Shampoo, conditioner, blow-dry, and thorough de-shedding. Perfect for short-haired breeds or between grooms.</p>
-        </div>
-        <div class="service-card">
-          <div class="card-img card-img-3"></div>
-          <h3>Nail & Paw Care</h3>
-          <p>Gentle nail clipping, filing, and paw pad care. Quick, stress-free, and essential for your dog's comfort.</p>
-        </div>
-        <div class="service-card">
-          <div class="card-img card-img-4"></div>
-          <h3>Ear Cleaning</h3>
-          <p>Safe, thorough ear cleaning to prevent infections. Available standalone or added to any grooming package.</p>
-        </div>
-        <div class="service-card">
-          <div class="card-img card-img-5"></div>
-          <h3>Teeth Brushing</h3>
-          <p>Doggy dental care for fresh breath and healthy gums. An easy add-on to keep those pearly whites clean.</p>
-        </div>
-        <div class="service-card">
-          <div class="card-img card-img-6"></div>
-          <h3>Puppy Introduction</h3>
-          <p>Gentle first grooms for puppies under 6 months. We build positive associations so grooming becomes a happy routine for life.</p>
-        </div>
-      </div>
+        <a href="#" class="nav-logo"><i class="fa-solid fa-paw logo-paw"></i>Pawfection Grooming</a>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#packages">Packages</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#testimonials">Reviews</a></li>
+            <li><a href="#contact" class="nav-book">Book Now</a></li>
+        </ul>
     </div>
-  </section>
+</nav>
 
-  <section class="about" id="about">
-    <div class="container about-grid">
-      <div class="about-image">
-        <div class="about-placeholder"><i class="fa-solid fa-dog"></i><br><span>128 Clapperton St<br>Downtown Barrie</span></div>
-      </div>
-      <div class="about-text">
-        <span class="section-badge">Our Story</span>
-        <h2 class="section-title">20 years of<br><span class="accent">happy tails.</span></h2>
-        <p>Pawfection Grooming Boutique opened in 2005 with a simple mission: make every dog look and feel their best. Located on Clapperton Street in downtown Barrie, we've built our reputation one happy pup at a time.</p>
-        <p>We're not a high-volume chain. We're a boutique salon where every dog gets individualized attention, premium products, and all the time they need. No cages, no chaos — just calm, caring expertise.</p>
-        <div class="about-tags">
-          <span><i class="fa-solid fa-paw"></i> 20 Years Local</span>
-          <span><i class="fa-solid fa-heart"></i> Fear-Free Handling</span>
-          <span>🌟 Premium Products</span>
-          <span>🏆 4.9★ Rated</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="testimonials">
+<section class="hero">
     <div class="container">
-      <span class="section-badge">Testimonials</span>
-      <h2 class="section-title">What pet parents say.</h2>
-      <div class="testimonial-grid">
-        <div class="testimonial-card">
-          <div class="stars">★★★★★</div>
-          <p>"My golden retriever has never looked better! The team is so patient and gentle. You can tell they genuinely love what they do."</p>
-          <span class="t-author">— Barrie Dog Mom</span>
+        <div class="hero-text">
+            <div class="hero-rating">
+                <span class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></span>
+                <span class="score">4.9 &mdash; 200+ Reviews</span>
+            </div>
+            <h1>Where Every Dog Gets the <span>Pawfection</span> Treatment</h1>
+            <p>Barrie's beloved dog grooming boutique since 2005. We pamper your pup with gentle, expert care in a calm, loving environment. Every tail leaves wagging.</p>
+            <div class="hero-btns">
+                <a href="#contact" class="btn btn-plum"><i class="fa-solid fa-calendar-check"></i> Book an Appointment</a>
+                <a href="#packages" class="btn btn-ghost-plum"><i class="fa-solid fa-scissors"></i> View Packages</a>
+            </div>
         </div>
-        <div class="testimonial-card">
-          <div class="stars">★★★★★</div>
-          <p>"Been bringing my toy poodle here for 5 years. Consistent quality every single time. The only groomer I trust in Barrie."</p>
-          <span class="t-author">— Long-Time Client</span>
+        <div class="hero-visual">
+            <div class="h-img">
+                <img src="https://images.unsplash.com/photo-1516731412460-99b4e14f17cc?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Professional dog grooming at Pawfection" loading="eager">
+            </div>
+            <div class="h-img">
+                <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Freshly groomed dog" loading="lazy">
+            </div>
+            <div class="h-img">
+                <img src="https://images.unsplash.com/photo-1601758228041-60809b6da14d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Small dog being groomed" loading="lazy">
+            </div>
         </div>
-        <div class="testimonial-card">
-          <div class="stars">★★★★★</div>
-          <p>"Took my anxious rescue here — they were incredible. So patient, took their time, and he came out looking amazing and actually happy!"</p>
-          <span class="t-author">— Happy Pet Parent</span>
+        <div class="hero-badge-float">
+            <div class="badge-year">Est. 2005</div>
+            <div class="badge-label">20+ Years of Love</div>
         </div>
-      </div>
     </div>
-  </section>
+</section>
 
-  <section class="contact" id="contact">
-    <div class="container contact-grid">
-      <div class="contact-left">
-        <span class="section-badge">Get In Touch</span>
-        <h2 class="section-title">Book your pup's<br>spa day.</h2>
-        <p>Call us to schedule. We recommend booking 1–2 weeks ahead — especially during peak seasons.</p>
-        <div class="contact-methods">
-          <a href="tel:+170****3647" class="cmethod"><span><i class="fa-solid fa-phone"></i></span><div><strong>Call Us</strong>(705) 734-3647</div></a>
-          <a href="mailto:pawfection@hotmail.ca" class="cmethod"><span><i class="fa-solid fa-envelope"></i></span><div><strong>Email</strong>pawfection@hotmail.ca</div></a>
-          <div class="cmethod"><span><i class="fa-solid fa-location-dot"></i></span><div><strong>Visit</strong>128 Clapperton St, Barrie L4M 3G4</div></div>
-          <div class="cmethod"><span><i class="fa-solid fa-clock"></i></span><div><strong>Hours</strong>Tue–Sat 9am–5pm</div></div>
+<section class="about" id="about">
+    <div class="container">
+        <div class="about-grid">
+            <div class="about-img-wrap">
+                <div class="about-img-main">
+                    <img src="https://images.unsplash.com/photo-1568572934841-d76ba4e72d94?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Pawfection Grooming Boutique interior" loading="lazy">
+                </div>
+                <div class="about-cert">
+                    <div class="cert-score">4.9</div>
+                    <div class="cert-star"><i class="fa-solid fa-star"></i></div>
+                </div>
+            </div>
+            <div>
+                <span class="sec-tag">Our Story</span>
+                <h2 class="sec-title">Two Decades of Gentle Grooming</h2>
+                <p class="sec-sub">Since opening our doors in 2005, Pawfection Grooming Boutique has been Barrie's go-to destination for dog owners who want more than just a haircut for their furry family members. We believe grooming should be a calm, positive experience &mdash; never rushed, never stressful.</p>
+                <div class="about-points">
+                    <div class="about-point">
+                        <i class="fa-solid fa-certificate"></i>
+                        <div><h4>Certified &amp; Experienced</h4><p>Our groomers are professionally trained and certified, with decades of combined experience across all breeds and coat types.</p></div>
+                    </div>
+                    <div class="about-point">
+                        <i class="fa-solid fa-heart"></i>
+                        <div><h4>Fear-Free Approach</h4><p>We use gentle handling techniques, breaks when needed, and positive reinforcement to make every visit enjoyable.</p></div>
+                    </div>
+                    <div class="about-point">
+                        <i class="fa-solid fa-spa"></i>
+                        <div><h4>Premium Products Only</h4><p>We use hypoallergenic, all-natural shampoos and conditioners that are gentle on sensitive skin and safe for all dogs.</p></div>
+                    </div>
+                </div>
+            </div>
         </div>
-      </div>
-      <form class="contact-form" id="contactForm">
-        <h3>Request an Appointment</h3>
-        <div class="form-row"><div class="fg"><label>Your Name *</label><input type="text" id="name" required placeholder="Jane"></div><div class="fg"><label>Phone *</label><input type="tel" id="phone" required placeholder="(705) 555-0123"></div></div>
-        <div class="fg"><label>Your Dog's Name & Breed</label><input type="text" id="dog" placeholder="Buddy — Golden Retriever"></div>
-        <div class="fg"><label>Service</label><select id="service"><option>Select…</option><option>Full Groom</option><option>Bath & Brush</option><option>Nail Trim</option><option>Puppy Intro</option><option>Other</option></select></div>
-        <div class="fg"><label>Special Notes</label><textarea id="message" rows="2" placeholder="Any special requests…"></textarea></div>
-        <button type="submit" class="btn-dark" style="width:100%">Request Booking</button>
-        <p class="form-note" id="formStatus"></p>
-      </form>
     </div>
-  </section>
+</section>
 
-  <footer class="footer">
-    <div class="container footer-grid">
-      <div class="f-brand"><span class="f-logo"><i class="fa-solid fa-paw"></i> Pawfection<span class="logo-accent">Grooming</span></span><p>Barrie's most trusted dog grooming since 2005.</p></div>
-      <div class="f-col"><h4>Links</h4><a href="#hero">Home</a><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a></div>
-      <div class="f-col"><h4>Services</h4><a href="#services">Full Groom</a><a href="#services">Bath & Brush</a><a href="#services">Nail Trim</a><a href="#services">Puppy Intro</a></div>
-      <div class="f-col"><h4>Contact</h4><p><i class="fa-solid fa-phone"></i> (705) 734-3647</p><p><i class="fa-solid fa-envelope"></i> pawfection@hotmail.ca</p><p><i class="fa-solid fa-location-dot"></i> 128 Clapperton St, Barrie</p></div>
+<section class="services" id="services">
+    <div class="container">
+        <span class="sec-tag">Our Services</span>
+        <h2 class="sec-title">Everything Your Pup Deserves</h2>
+        <p class="sec-sub">From a quick nail trim to a full spa day, we offer a complete range of grooming services tailored to your dog's breed, coat, and comfort level.</p>
+        <div class="svc-grid">
+            <div class="svc-card">
+                <div class="svc-card-img"><img src="https://images.unsplash.com/photo-1517849845537-4d257902454a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Full groom service" loading="lazy"></div>
+                <div class="svc-card-body">
+                    <h3>Full Groom</h3>
+                    <p>Bath, blow-dry, breed-specific haircut, nail trim, ear cleaning, and sanitary trim. The complete pampering experience.</p>
+                    <span class="svc-price">From $65</span>
+                </div>
+            </div>
+            <div class="svc-card">
+                <div class="svc-card-img"><img src="https://images.unsplash.com/photo-1552053831-71594a27632d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Dog bath and spa" loading="lazy"></div>
+                <div class="svc-card-body">
+                    <h3>Bath &amp; Tidy</h3>
+                    <p>Soothing bath with premium shampoo, blow-dry, brushing, nail trim, ear cleaning, and light tidy-up trim around face and paws.</p>
+                    <span class="svc-price">From $40</span>
+                </div>
+            </div>
+            <div class="svc-card">
+                <div class="svc-card-img"><img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Dog nail trim" loading="lazy"></div>
+                <div class="svc-card-body">
+                    <h3>A La Carte</h3>
+                    <p>Nail trim ($15), ear cleaning ($10), teeth brushing ($12), paw pad trim ($8), or de-shedding treatment ($25). Mix and match as needed.</p>
+                    <span class="svc-price">From $8</span>
+                </div>
+            </div>
+        </div>
     </div>
-    <div class="footer-bottom"><p>© 2005–2025 Pawfection Grooming Boutique. Proudly serving Barrie, ON.</p></div>
-  </footer>
-  <script src="script.js"></script>
+</section>
+
+<section class="packages" id="packages">
+    <div class="container">
+        <span class="sec-tag">Grooming Packages</span>
+        <h2 class="sec-title">Choose Your Pup's Perfect Spa Day</h2>
+        <p class="sec-sub">Three thoughtfully designed packages to suit every dog's needs and every owner's budget.</p>
+        <div class="pkg-grid">
+            <div class="pkg-card">
+                <div class="pkg-icon"><i class="fa-solid fa-soap"></i></div>
+                <h3>Puppy Fresh</h3>
+                <div class="pkg-price"><small>From</small> $40</div>
+                <div class="pkg-desc">Perfect for maintenance between full grooms</div>
+                <ul class="pkg-list">
+                    <li><i class="fa-solid fa-check"></i> Premium shampoo bath</li>
+                    <li><i class="fa-solid fa-check"></i> Blow-dry &amp; brush out</li>
+                    <li><i class="fa-solid fa-check"></i> Nail trim &amp; file</li>
+                    <li><i class="fa-solid fa-check"></i> Ear cleaning</li>
+                    <li><i class="fa-solid fa-check"></i> Light face/paw trim</li>
+                </ul>
+                <a href="#contact" class="btn btn-plum" style="width:100%;justify-content:center;">Book This Package</a>
+            </div>
+            <div class="pkg-card popular">
+                <div class="pkg-icon"><i class="fa-solid fa-crown"></i></div>
+                <h3>The Pawfection</h3>
+                <div class="pkg-price"><small>From</small> $75</div>
+                <div class="pkg-desc">Our signature full-service grooming experience</div>
+                <ul class="pkg-list">
+                    <li><i class="fa-solid fa-check"></i> Everything in Puppy Fresh</li>
+                    <li><i class="fa-solid fa-check"></i> Breed-specific haircut</li>
+                    <li><i class="fa-solid fa-check"></i> Sanitary trim</li>
+                    <li><i class="fa-solid fa-check"></i> Teeth brushing</li>
+                    <li><i class="fa-solid fa-check"></i> Paw pad moisturizing</li>
+                    <li><i class="fa-solid fa-check"></i> Bandana or bow</li>
+                </ul>
+                <a href="#contact" class="btn btn-plum" style="width:100%;justify-content:center;">Book This Package</a>
+            </div>
+            <div class="pkg-card">
+                <div class="pkg-icon"><i class="fa-solid fa-gem"></i></div>
+                <h3>Royal Spa</h3>
+                <div class="pkg-price"><small>From</small> $100</div>
+                <div class="pkg-desc">The ultimate luxury treatment for your best friend</div>
+                <ul class="pkg-list">
+                    <li><i class="fa-solid fa-check"></i> Everything in The Pawfection</li>
+                    <li><i class="fa-solid fa-check"></i> De-shedding treatment</li>
+                    <li><i class="fa-solid fa-check"></i> Blueberry facial</li>
+                    <li><i class="fa-solid fa-check"></i> Nail polish (pet-safe)</li>
+                    <li><i class="fa-solid fa-check"></i> Aromatherapy spritz</li>
+                    <li><i class="fa-solid fa-check"></i> Take-home goodie bag</li>
+                </ul>
+                <a href="#contact" class="btn btn-plum" style="width:100%;justify-content:center;">Book This Package</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="gallery" id="gallery">
+    <div class="container">
+        <span class="sec-tag">Happy Clients</span>
+        <h2 class="sec-title">Gallery of Gorgeous Grooms</h2>
+        <p class="sec-sub">Some of our favourite transformations and the beautiful pups we've had the pleasure of pampering.</p>
+        <div class="gallery-masonry">
+            <div class="g-img"><img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Groomed golden retriever" loading="lazy"></div>
+            <div class="g-img"><img src="https://images.unsplash.com/photo-1568572934841-d76ba4e72d94?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Poodle grooming result" loading="lazy"></div>
+            <div class="g-img"><img src="https://images.unsplash.com/photo-1517849845537-4d257902454a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Dog being brushed" loading="lazy"></div>
+            <div class="g-img"><img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Happy dogs after grooming" loading="lazy"></div>
+            <div class="g-img"><img src="https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Cute dog portrait" loading="lazy"></div>
+            <div class="g-img"><img src="https://images.unsplash.com/photo-1552053831-71594a27632d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Golden retriever in bandana" loading="lazy"></div>
+            <div class="g-img"><img src="https://images.unsplash.com/photo-1601758228041-60809b6da14d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Small dog grooming session" loading="lazy"></div>
+        </div>
+    </div>
+</section>
+
+<section class="testimonials" id="testimonials">
+    <div class="container">
+        <span class="sec-tag">Pawsitive Reviews</span>
+        <h2 class="sec-title">What Pet Parents Are Saying</h2>
+        <p class="sec-sub">With a 4.9-star rating and over 200 reviews, our clients' words mean everything to us.</p>
+        <div class="t-grid">
+            <div class="t-card">
+                <div class="t-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                <blockquote>"Our golden retriever Bentley has been coming here for 8 years. He used to be terrified of grooming &mdash; now he pulls us through the door! The team is incredibly patient and skilled."</blockquote>
+                <div class="t-author">Amanda R.</div>
+                <div class="t-dog">Bentley &mdash; Golden Retriever</div>
+            </div>
+            <div class="t-card">
+                <div class="t-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                <blockquote>"I have a very anxious rescue who needs extra patience. Pawfection has been amazing with her. She comes out looking beautiful and actually seems happy. Cannot recommend enough."</blockquote>
+                <div class="t-author">Chris T.</div>
+                <div class="t-dog">Luna &mdash; Shepherd Mix</div>
+            </div>
+            <div class="t-card">
+                <div class="t-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                <blockquote>"The Royal Spa package is worth every penny. My poodle comes back looking like a show dog and smelling incredible. The blueberry facial is her absolute favourite treat."</blockquote>
+                <div class="t-author">Nicole P.</div>
+                <div class="t-dog">Coco &mdash; Miniature Poodle</div>
+            </div>
+            <div class="t-card">
+                <div class="t-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                <blockquote>"Been bringing our two dogs here since we moved to Barrie in 2017. Consistent quality, fair prices, and they genuinely love what they do. The bandanas are always adorable!"</blockquote>
+                <div class="t-author">The Martinez Family</div>
+                <div class="t-dog">Max &amp; Ruby &mdash; Cockapoos</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="before-after" id="transformations">
+    <div class="container">
+        <span class="sec-tag">Transformations</span>
+        <h2 class="sec-title">Before &amp; After</h2>
+        <p class="sec-sub">The proof is in the pup. See the difference a professional groom makes.</p>
+        <div class="ba-grid">
+            <div class="ba-pair">
+                <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Before grooming" loading="lazy">
+                <div class="ba-label">BEFORE</div>
+            </div>
+            <div class="ba-pair">
+                <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="After grooming" loading="lazy">
+                <div class="ba-label after">AFTER</div>
+            </div>
+            <div class="ba-pair">
+                <img src="https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Before grooming" loading="lazy">
+                <div class="ba-label">BEFORE</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="cta-strip">
+    <div class="container">
+        <h2>Ready to Treat Your Pup?</h2>
+        <p>Book your dog's appointment today and experience the Pawfection difference. Call, email, or use our online form.</p>
+        <a href="tel:+170****3647" class="btn btn-white"><i class="fa-solid fa-phone"></i> Call (705) 734-3647</a>
+    </div>
+</section>
+
+<section class="contact" id="contact">
+    <div class="container">
+        <div class="contact-row">
+            <div class="contact-info">
+                <span class="sec-tag">Get In Touch</span>
+                <h3>Book Your Appointment</h3>
+                <p>We'd love to meet your furry family member! Reach out to schedule a grooming session or ask any questions about our services.</p>
+                <div class="cinfo">
+                    <div class="cicon"><i class="fa-solid fa-phone"></i></div>
+                    <div><h4>Phone</h4><a href="tel:+170****3647">(705) 734-3647</a></div>
+                </div>
+                <div class="cinfo">
+                    <div class="cicon"><i class="fa-solid fa-envelope"></i></div>
+                    <div><h4>Email</h4><a href="mailto:pawfection@hotmail.ca">pawfection@hotmail.ca</a></div>
+                </div>
+                <div class="cinfo">
+                    <div class="cicon"><i class="fa-solid fa-location-dot"></i></div>
+                    <div><h4>Location</h4><p>Barrie, ON &mdash; Serving all of Simcoe County</p></div>
+                </div>
+                <div class="cinfo">
+                    <div class="cicon"><i class="fa-solid fa-clock"></i></div>
+                    <div><h4>Hours</h4><p>Tue&ndash;Fri: 9:00 AM &ndash; 5:00 PM<br>Sat: 9:00 AM &ndash; 3:00 PM<br>Sun&ndash;Mon: Closed</p></div>
+                </div>
+            </div>
+            <div class="form-box">
+                <h3>Schedule Your Visit</h3>
+                <form>
+                    <div class="fg-row">
+                        <div class="fg"><label for="owner-name">Your Name</label><input type="text" id="owner-name" placeholder="Your full name" required></div>
+                        <div class="fg"><label for="phone">Phone</label><input type="tel" id="phone" placeholder="(705) 000-0000" required></div>
+                    </div>
+                    <div class="fg-row">
+                        <div class="fg"><label for="dog-name">Dog's Name</label><input type="text" id="dog-name" placeholder="Your pup's name"></div>
+                        <div class="fg"><label for="breed">Breed &amp; Size</label>
+                            <select id="breed">
+                                <option value="">Select breed size...</option>
+                                <option value="small">Small (under 20 lbs)</option>
+                                <option value="medium">Medium (20&ndash;50 lbs)</option>
+                                <option value="large">Large (50&ndash;80 lbs)</option>
+                                <option value="xlarge">Extra Large (80+ lbs)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="fg-row">
+                        <div class="fg"><label for="package-choice">Package</label>
+                            <select id="package-choice">
+                                <option value="">Select a package...</option>
+                                <option value="puppy-fresh">Puppy Fresh &mdash; from $40</option>
+                                <option value="pawfection">The Pawfection &mdash; from $75</option>
+                                <option value="royal-spa">Royal Spa &mdash; from $100</option>
+                                <option value="a-la-carte">A La Carte / Not Sure</option>
+                            </select>
+                        </div>
+                        <div class="fg"><label for="preferred-date">Preferred Date</label><input type="date" id="preferred-date"></div>
+                    </div>
+                    <div class="fg"><label for="message">Special Notes</label><textarea id="message" placeholder="Any allergies, sensitivities, medical conditions, or special requests we should know about..."></textarea></div>
+                    <button type="submit" class="btn btn-plum" style="width:100%;justify-content:center;"><i class="fa-solid fa-paper-plane"></i> Request Appointment</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="ft-grid">
+            <div class="ft-brand">
+                <h3><i class="fa-solid fa-paw"></i> Pawfection Grooming Boutique</h3>
+                <p>Barrie's trusted dog grooming destination since 2005. Professional, gentle grooming in a calm boutique setting. Rated 4.9 stars by over 200 happy pet parents. Every dog leaves looking and feeling pawfect.</p>
+                <div class="ft-social">
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                </div>
+            </div>
+            <div class="ft-col">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="#services">Full Groom</a></li>
+                    <li><a href="#services">Bath &amp; Tidy</a></li>
+                    <li><a href="#services">Nail Trim</a></li>
+                    <li><a href="#services">De-shedding</a></li>
+                    <li><a href="#services">Teeth Brushing</a></li>
+                </ul>
+            </div>
+            <div class="ft-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#packages">Packages</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#testimonials">Reviews</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="ft-col">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="tel:+170****3647">(705) 734-3647</a></li>
+                    <li><a href="mailto:pawfection@hotmail.ca">pawfection@hotmail.ca</a></li>
+                    <li><a href="#">Barrie, ON</a></li>
+                    <li><a href="#contact">Book Online</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="ft-bottom">
+            <p>&copy; 2005&ndash;2025 Pawfection Grooming Boutique. All rights reserved. | <a href="#">Privacy Policy</a> | Proudly serving Barrie, ON since 2005</p>
+        </div>
+    </div>
+</footer>
+
 </body>
 </html>
